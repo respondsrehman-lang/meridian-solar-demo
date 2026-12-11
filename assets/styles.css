@@ -267,6 +267,7 @@ input::placeholder { color: #6c8a79; opacity: 1; }
 .footer-brand .brand-word { flex-direction: row; align-items: center; gap: 12px; font-size: 1.1rem; }
 .footer-brand .brand-sub { display: none; }
 .footer-brand p { margin-top: 18px; color: var(--ink-soft); font-size: .95rem; }
+.footer-brand p.mono { margin-top: 10px; font-size: .58rem; line-height: 1.8; text-transform: none; }
 .footer-grid > div:not(.footer-brand) { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .footer-label { color: var(--green); margin-bottom: 6px; }
 .footer-grid a { font-size: .92rem; color: var(--ink-soft); transition: color .2s; }
