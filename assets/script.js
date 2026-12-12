@@ -25,6 +25,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   const revealTargets = document.querySelectorAll('[data-reveal], .step, .project');
+  const textTargets = document.querySelectorAll('.text-reveal');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
@@ -34,6 +35,15 @@
       });
     }, { threshold: .12, rootMargin: '0px 0px -60px 0px' });
     revealTargets.forEach(el => revealObserver.observe(el));
+
+    const textObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    textTargets.forEach(el => textObserver.observe(el));
 
     const chartPanel = document.querySelector('.perf-panel');
     if (chartPanel) {
@@ -82,6 +92,7 @@
     document.querySelectorAll('main section[id]').forEach(sec => navObserver.observe(sec));
   } else {
     revealTargets.forEach(el => el.classList.add('is-visible'));
+    textTargets.forEach(el => el.classList.add('is-revealed'));
     document.querySelector('.perf-panel')?.classList.add('in-view');
   }
 
